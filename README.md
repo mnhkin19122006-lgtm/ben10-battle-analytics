@@ -1,82 +1,114 @@
-Ben10 Battle Analytics
-Project Overview
+# Project Ben10 Battle Analytics
 
-This project analyzes battle performance data inspired by the Ben 10 universe.
+## Project Overview
 
-The objective is to simulate a structured data pipeline similar to a real-world Data Analyst / Junior Data Engineer workflow — from raw data ingestion to analytical insight generation.
+Ben10 Battle Analytics is a data pipeline project designed to simulate a real-world analytical workflow. The project processes structured battle data inspired by the Ben 10 universe and transforms raw CSV datasets into analytical insights.
 
-Datasets
+The objective is to build a modular ETL-style pipeline that performs data loading, cleaning, transformation, feature engineering, and statistical analysis to evaluate hero battle performance.
 
-The project uses two main datasets:
+---
 
-1. Alien Dataset
+## Alien Dataset
 
-Contains hero-level attributes:
+The first dataset contains hero-level attributes stored in CSV format.
 
+Each file contains metadata about a hero and their abilities.
+
+Sample Data Columns:
+```
 hero_name, power, combat, speed, durability, intelligence,
 heat, water, electricity, nature, ice
-2. Battle Dataset
+```
 
-Contains battle-level information:
+---
 
+## Battle Dataset
+
+The second dataset contains battle-level records in CSV format.
+
+Each record represents a battle between a hero and a villain.
+
+Sample Data Columns:
+```
 hero_name, villain_name, battle_outcome,
 terrain, hero_total_power, villain_total_power
-Data Pipeline
+```
 
-The project follows a modular pipeline design:
+---
 
-1. Load Data
+## Schema for Battle Performance Analysis
 
-Read CSV files using Pandas
+#### Fact Table
+battle_records - records associated with battle events.
 
-Validate dataset structure
+Columns for the table:
+```
+hero_name, villain_name, terrain,
+hero_total_power, villain_total_power,
+battle_outcome, win_flag
+```
 
-Inspect data types and missing values
+#### Dimension Tables
 
-2. Clean Data
+##### heroes
+```
+hero_name, power, combat, speed,
+durability, intelligence,
+heat, water, electricity, nature, ice,
+power_score
+```
 
-Normalize column names
+---
 
-Remove duplicates
+## Data Pipeline
 
-Standardize categorical fields
+#### Load Data
+- Read CSV files using Pandas
+- Validate dataset structure
+- Inspect data types and missing values
 
-Handle missing values
+#### Clean Data
+- Normalize column names
+- Remove duplicates
+- Standardize categorical fields
+- Handle missing values
 
-3. Feature Engineering
+#### Feature Engineering
+- Compute power_score using hero attributes
+- Merge hero statistics with battle records
+- Create binary win_flag variable
+- Prepare dataset for analysis
 
-Compute power_score using hero attributes
-
-Merge hero statistics with battle records
-
-Create binary win_flag variable
-
-Prepare dataset for analysis
-
-4. Analysis
-
-Compute win rate per hero
-
-Rank heroes by performance
-
-Calculate correlation between:
-
+#### Analysis
+- Compute win rate per hero
+- Rank heroes by performance
+- Calculate correlation between:
+```
 power_score ↔ win_flag
-Key Results
+```
+
+---
+
+## Key Results
 
 Correlation between power_score and win_flag:
-
+```
 0.10
+```
 
-This indicates a weak positive relationship.
-Raw power alone does not strongly determine victory.
+This indicates a weak positive relationship. Raw power alone does not strongly determine victory.
 
 Top 3 heroes by win rate:
+```
+Upgrade - 63%
+Alien X - 61%
+Cannonbolt - 60%
+```
 
-1. Upgrade      - 63%
-2. Alien X      - 61%
-3. Cannonbolt   - 60%
-Project Structure
+---
+
+## Project Structure
+```
 ben10-battle-analytics/
 │
 ├── Data/
@@ -92,26 +124,26 @@ ben10-battle-analytics/
 ├── output/
 ├── Main.py
 └── README.md
-Technologies Used
+```
 
-Python
+---
 
-Pandas
+## How to Run
 
-NumPy
+Create required environment and install dependencies:
+```
+pip install pandas numpy
+```
 
-How to Run
+Run the pipeline:
+```
 python Main.py
-Skills Demonstrated
+```
 
-Data cleaning and preprocessing
+---
 
-Feature engineering
+## Technologies Used
 
-Data merging and transformation
-
-KPI calculation
-
-Correlation analysis
-
-Modular pipeline design
+- Python
+- Pandas
+- NumPy
